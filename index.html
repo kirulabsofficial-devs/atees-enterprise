@@ -1,0 +1,2444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0D5C63">
+  <title>Atee’s Enterprise | Health &amp; Medical Equipment and Contact Adhesives</title>
+  <meta name="description" content="Atee’s Enterprise supplies quality health and medical equipment and heavy-duty contact adhesive glue to clinics, pharmacies, homes, workshops, and bulk buyers across Ghana.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS
+       ===================================================================== */
+    :root {
+      --color-primary: #0D5C63;       /* Deep Medical Teal */
+      --color-primary-hover: #094348;
+      --color-primary-ring: rgba(13, 92, 99, 0.25);
+
+      --color-dark: #102A43;          /* Slate Navy */
+      --color-dark-line: #243B53;
+
+      --color-accent: #D97706;        /* Warm Amber (used sparingly) */
+
+      --color-surface: #F4F8F9;       /* Ice Mist */
+      --color-surface-warm: #F4F4F2;  /* Photo ground for adhesives */
+      --color-bg: #FFFFFF;
+      --color-ink: #1F2933;           /* Charcoal */
+      --color-muted: #52606D;
+      --color-border: #D9E2EC;
+      --color-border-strong: #9FB3C8;
+
+      /* WhatsApp green: #16A34A kept as accent token; #15803D passes
+         WCAG AA (5.02:1) on solid buttons with white text. */
+      --color-wa-brand: #16A34A;
+      --color-wa-fill: #15803D;
+      --color-wa-hover: #166534;
+      --color-wa-soft: #ECFDF3;
+
+      --color-error: #B91C1C;
+      --color-error-soft: #FEF2F2;
+      --color-error-border: #FECACA;
+
+      --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+
+      --container-max: 1180px;
+      --header-h: 72px;
+      --section-pad: clamp(3.5rem, 6vw, 5.25rem);
+
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --fast: 150ms;
+      --base: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (pointer: fine) {
+      html { overscroll-behavior: none; }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--color-ink);
+      background-color: var(--color-bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      -webkit-tap-highlight-color: rgba(13, 92, 99, 0.14);
+      overflow-x: clip;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-heading);
+      color: var(--color-dark);
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    p { margin: 0; text-wrap: pretty; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button, a, [role="tab"] { touch-action: manipulation; }
+    button { cursor: pointer; }
+    img, svg { display: block; }
+    img { max-width: 100%; height: auto; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+    [id] { scroll-margin-top: calc(var(--header-h) + 18px); }
+
+    :focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+
+    .on-dark :focus-visible { outline-color: #FFFFFF; }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 16px;
+      z-index: 999;
+      padding: 10px 16px;
+      background: var(--color-dark);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: var(--radius-sm);
+      transform: translateY(-160%);
+      transition: transform var(--fast) var(--ease);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+      outline: 2px solid #FFFFFF;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(1rem, 4vw, 2rem);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* =====================================================================
+       BUTTONS
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.65rem 1.2rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: background-color var(--fast) var(--ease),
+                  border-color var(--fast) var(--ease),
+                  color var(--fast) var(--ease);
+    }
+
+    .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .btn-block { width: 100%; }
+
+    .btn-primary {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background-color: var(--color-primary-hover); }
+
+    .btn-whatsapp {
+      background-color: var(--color-wa-fill);
+      color: #FFFFFF;
+    }
+    .btn-whatsapp:hover { background-color: var(--color-wa-hover); }
+
+    .btn-outline {
+      background-color: #FFFFFF;
+      color: var(--color-dark);
+      border-color: var(--color-border-strong);
+    }
+    .btn-outline:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    .btn-outline-light {
+      background-color: transparent;
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+    .btn-outline-light:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: #FFFFFF;
+    }
+
+    .btn-sm {
+      padding: 0.55rem 0.95rem;
+      font-size: 0.85rem;
+    }
+
+    /* =====================================================================
+       BRAND LOGO
+       ===================================================================== */
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-height: 44px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo svg { width: 36px; height: 36px; flex-shrink: 0; }
+
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-wordmark-main {
+      font-family: var(--font-heading);
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--color-dark);
+    }
+
+    .brand-wordmark-sub {
+      margin-top: 3px;
+      font-size: 0.625rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+
+    .brand-logo--light .brand-wordmark-main { color: #FFFFFF; }
+    .brand-logo--light .brand-wordmark-sub { color: #CBD5E1; }
+
+    /* =====================================================================
+       HEADER & MOBILE MENU
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-h);
+      background-color: #FFFFFF;
+      border-bottom: 1px solid var(--color-border);
+      transition: border-color var(--base) var(--ease);
+    }
+
+    .site-header.is-scrolled { border-bottom-color: var(--color-border-strong); }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      height: 100%;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 0.15rem;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.5rem 0.8rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--color-ink);
+      white-space: nowrap;
+      transition: color var(--fast) var(--ease);
+    }
+
+    .nav-links a:hover { color: var(--color-primary); }
+    .nav-wa-desktop { display: none; }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background: #FFFFFF;
+      color: var(--color-dark);
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      inset: var(--header-h) 0 0 0;
+      z-index: 95;
+      background-color: rgba(16, 42, 67, 0.36);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--base) var(--ease);
+    }
+
+    .mobile-drawer.is-open { opacity: 1; pointer-events: auto; }
+
+    .mobile-drawer-panel {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--color-border-strong);
+      padding: 0.75rem clamp(1rem, 4vw, 2rem) 1.5rem;
+      max-height: calc(100dvh - var(--header-h));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      transform: translateY(-8px);
+      transition: transform var(--base) var(--ease);
+    }
+
+    .mobile-drawer.is-open .mobile-drawer-panel { transform: translateY(0); }
+
+    .mobile-nav-list { margin-bottom: 1rem; border-bottom: 1px solid var(--color-border); padding-bottom: 0.5rem; }
+
+    .mobile-nav-list a {
+      display: flex;
+      align-items: center;
+      min-height: 46px;
+      font-family: var(--font-heading);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--color-dark);
+    }
+
+    @media (min-width: 1024px) {
+      .nav-links { display: flex; }
+      .nav-wa-desktop { display: inline-flex; }
+      .menu-toggle, .mobile-drawer { display: none; }
+    }
+
+    /* =====================================================================
+       HERO
+       ===================================================================== */
+    .hero {
+      padding-block: clamp(2rem, 4.2vw, 3.25rem) clamp(2rem, 3.8vw, 2.75rem);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: clamp(2rem, 4vw, 3.5rem);
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      }
+    }
+
+    .hero-grid > * { min-width: 0; }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.028em;
+      max-width: 16ch;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.3vw, 1.08rem);
+      color: var(--color-muted);
+      max-width: 50ch;
+      margin-bottom: 1.85rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .hero-actions .btn { flex: 1 1 190px; }
+    @media (min-width: 500px) {
+      .hero-actions .btn { flex: 0 0 auto; }
+    }
+
+    .hero-direct {
+      margin-top: 1.25rem;
+      font-size: 0.875rem;
+      color: var(--color-muted);
+    }
+
+    .hero-direct strong { color: var(--color-dark); font-weight: 600; }
+
+    @media (max-width: 959px) {
+      .hero-media {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hero-photo { aspect-ratio: 4 / 3; }
+    }
+
+    @media (max-width: 520px) {
+      .hero-media {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-photo { aspect-ratio: 16 / 9; }
+    }
+
+    /* Clean two-photo editorial stack (zero overlays, zero clipping) */
+    .hero-media {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .hero-photo {
+      margin: 0;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      background-color: var(--color-surface);
+      aspect-ratio: 16 / 9;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* =====================================================================
+       TRUST STRIP
+       ===================================================================== */
+    .trust-strip {
+      background-color: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .trust-list {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 600px) {
+      .trust-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1000px) {
+      .trust-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .trust-item {
+      padding: 1.2rem 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .trust-item:last-child { border-bottom: none; }
+
+    @media (min-width: 600px) {
+      .trust-item { padding: 1.25rem 1.15rem 1.25rem 0; }
+      .trust-item:nth-last-child(-n+2) { border-bottom: none; }
+    }
+
+    @media (min-width: 1000px) {
+      .trust-item {
+        border-bottom: none;
+        padding: 1.4rem 1.25rem 1.4rem 0;
+      }
+      .trust-item + .trust-item {
+        border-left: 1px solid var(--color-border);
+        padding-left: 1.35rem;
+      }
+    }
+
+    .trust-title {
+      font-family: var(--font-heading);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--color-dark);
+    }
+
+    .trust-desc {
+      margin-top: 0.18rem;
+      font-size: 0.84rem;
+      color: var(--color-muted);
+    }
+
+    /* =====================================================================
+       SECTIONS & HEADINGS
+       ===================================================================== */
+    .section { padding-block: var(--section-pad); }
+
+    .section--mist {
+      background-color: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .section-head {
+      max-width: 600px;
+      margin-bottom: clamp(1.85rem, 3vw, 2.5rem);
+    }
+
+    .section-head--flush { margin-bottom: 0; }
+
+    .section-title {
+      font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.16;
+      letter-spacing: -0.024em;
+    }
+
+    .section-lead {
+      margin-top: 0.65rem;
+      font-size: 1rem;
+      color: var(--color-muted);
+    }
+
+    /* =====================================================================
+       TWO CORE DIVISIONS
+       ===================================================================== */
+    .divisions-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 860px) {
+      .divisions-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .division-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+    }
+
+    .division-card--health { background-color: var(--color-surface); }
+
+    .division-card--adhesives {
+      background-color: var(--color-dark);
+      border-color: var(--color-dark);
+      color: #FFFFFF;
+    }
+
+    .division-photo {
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background-color: var(--color-surface-warm);
+    }
+
+    .division-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .division-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: clamp(1.35rem, 2.5vw, 1.85rem);
+    }
+
+    .division-title {
+      font-size: clamp(1.25rem, 1.9vw, 1.5rem);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .division-card--adhesives .division-title { color: #FFFFFF; }
+
+    .division-desc {
+      font-size: 0.94rem;
+      color: var(--color-muted);
+      margin-bottom: 1.15rem;
+    }
+
+    .division-card--adhesives .division-desc { color: #CBD5E1; }
+
+    .division-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.45rem 0.9rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.875rem;
+    }
+
+    @media (min-width: 480px) {
+      .division-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .division-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--color-ink);
+    }
+
+    .division-card--adhesives .division-list li { color: #E2E8F0; }
+
+    .division-list svg { width: 15px; height: 15px; flex-shrink: 0; color: var(--color-primary); }
+    .division-card--adhesives .division-list svg { color: #F59E0B; }
+
+    .division-actions {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    /* =====================================================================
+       PRODUCT CATALOG (Underlined tabs + clean photo grid)
+       ===================================================================== */
+    .catalog-header {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 0;
+    }
+
+    @media (min-width: 860px) {
+      .catalog-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .catalog-header .section-head {
+      margin-bottom: 0;
+      padding-bottom: 1.25rem;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.5rem;
+    }
+
+    .filter-tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 44px;
+      padding: 0.65rem 0.1rem 0.85rem;
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      font-family: var(--font-heading);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--color-muted);
+      white-space: nowrap;
+      margin-bottom: -1px;
+      transition: color var(--fast) var(--ease),
+                  border-color var(--fast) var(--ease);
+    }
+
+    .filter-tab:hover { color: var(--color-dark); }
+
+    .filter-tab[aria-selected="true"] {
+      color: var(--color-primary);
+      border-bottom-color: var(--color-primary);
+    }
+
+    .tab-count {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--color-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .filter-tab[aria-selected="true"] .tab-count { color: var(--color-primary); }
+
+    .catalog-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+      margin-bottom: 1.35rem;
+      font-size: 0.85rem;
+      color: var(--color-muted);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 580px) {
+      .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1060px) {
+      .products-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .product-card[hidden] { display: none; }
+
+    .product-photo {
+      aspect-ratio: 4 / 3;
+      background-color: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      overflow: hidden;
+    }
+
+    .product-photo--warm { background-color: var(--color-surface-warm); }
+
+    .product-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 1rem 1.05rem 1.1rem;
+      min-width: 0;
+    }
+
+    .product-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--color-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .product-cat {
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    .product-cat--adhesives { color: #92400E; }
+
+    .product-sku { font-variant-numeric: tabular-nums; }
+
+    .product-title {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.32;
+      margin-bottom: 0.4rem;
+    }
+
+    .product-desc {
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--color-muted);
+      margin-bottom: 1rem;
+    }
+
+    .product-foot {
+      margin-top: auto;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .product-price {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.86rem;
+    }
+
+    .product-price strong {
+      font-family: var(--font-heading);
+      color: var(--color-dark);
+      font-weight: 700;
+    }
+
+    .product-price span { color: var(--color-muted); font-size: 0.78rem; }
+
+    .catalog-note {
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      font-size: 0.9rem;
+      color: var(--color-muted);
+    }
+
+    .catalog-note strong { color: var(--color-dark); }
+
+    /* =====================================================================
+       WHY CHOOSE ATEE'S & BULK QUOTE FORM
+       ===================================================================== */
+    .bulk-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(2.25rem, 5vw, 4rem);
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .bulk-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); }
+    }
+
+    .reasons-list {
+      margin-top: 1.65rem;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .reason-item {
+      display: flex;
+      gap: 0.95rem;
+      padding-block: 1.2rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .reason-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--color-primary);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .reason-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .reason-text {
+      font-size: 0.92rem;
+      color: var(--color-muted);
+      max-width: 52ch;
+    }
+
+    .quote-card {
+      background: #FFFFFF;
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-md);
+      padding: clamp(1.35rem, 3vw, 2rem);
+    }
+
+    .quote-title { font-size: 1.3rem; font-weight: 700; }
+
+    .quote-sub {
+      margin-top: 0.3rem;
+      margin-bottom: 1.35rem;
+      font-size: 0.9rem;
+      color: var(--color-muted);
+    }
+
+    .error-summary {
+      margin-bottom: 1rem;
+      padding: 0.85rem 1rem;
+      background: var(--color-error-soft);
+      border: 1px solid var(--color-error-border);
+      border-radius: var(--radius-sm);
+      color: var(--color-error);
+      font-size: 0.86rem;
+    }
+
+    .error-summary-title { font-weight: 700; margin-bottom: 0.3rem; }
+    .error-summary ul { padding-left: 1.1rem; list-style: disc; }
+    .error-summary a { text-decoration: underline; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 0.95rem; }
+
+    @media (min-width: 520px) {
+      .form-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .field label { font-size: 0.86rem; font-weight: 600; color: var(--color-dark); }
+    .field-opt { font-weight: 400; color: var(--color-muted); }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.6rem 0.78rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border-strong);
+      background: #FFFFFF;
+      color: var(--color-ink);
+      font-size: 0.92rem;
+      transition: border-color var(--fast) var(--ease),
+                  box-shadow var(--fast) var(--ease);
+    }
+
+    .field textarea { min-height: 84px; resize: vertical; }
+
+    .field input:hover,
+    .field select:hover,
+    .field textarea:hover { border-color: var(--color-primary); }
+
+    .field input:focus-visible,
+    .field select:focus-visible,
+    .field textarea:focus-visible {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px var(--color-primary-ring);
+    }
+
+    .field input[aria-invalid="true"],
+    .field select[aria-invalid="true"] { border-color: var(--color-error); }
+
+    .field-error {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--color-error);
+      min-height: 1.05em;
+    }
+
+    .form-submit { margin-top: 1.15rem; display: flex; flex-direction: column; gap: 0.55rem; }
+    .form-note { font-size: 0.79rem; color: var(--color-muted); text-align: center; }
+
+    .quote-confirm {
+      margin-top: 1.1rem;
+      padding: 0.95rem;
+      border-radius: var(--radius-sm);
+      background: var(--color-wa-soft);
+      border: 1px solid rgba(22, 163, 74, 0.35);
+      font-size: 0.86rem;
+      color: #14532D;
+    }
+
+    .quote-confirm strong { display: block; margin-bottom: 0.25rem; }
+
+    .quote-preview {
+      margin-top: 0.55rem;
+      padding: 0.65rem 0.75rem;
+      background: #FFFFFF;
+      border: 1px solid rgba(22, 163, 74, 0.25);
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      color: var(--color-ink);
+      white-space: pre-wrap;
+    }
+
+    .quote-confirm-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
+
+    /* =====================================================================
+       HOW ORDERING WORKS (Plain top-ruled sequence)
+       ===================================================================== */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 820px) {
+      .steps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+    }
+
+    .step-item {
+      padding-top: 1.25rem;
+      border-top: 2px solid var(--color-border-strong);
+    }
+
+    .step-item--primary { border-top-color: var(--color-primary); }
+
+    .step-num {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--color-primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+
+    .step-title { font-size: 1.08rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .step-desc { font-size: 0.92rem; color: var(--color-muted); max-width: 34ch; }
+
+    /* =====================================================================
+       CONTACT & FOOTER
+       ===================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .contact-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 3rem; }
+    }
+
+    .contact-box {
+      padding: clamp(1.35rem, 2.5vw, 1.85rem);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+    }
+
+    .contact-box h3 { font-size: 1.18rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .contact-box p { font-size: 0.92rem; color: var(--color-muted); margin-bottom: 1.15rem; }
+
+    .contact-phone {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+      font-weight: 800;
+      color: var(--color-dark);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 1.1rem;
+    }
+
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+    .contact-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--color-border);
+    }
+
+    @media (min-width: 560px) {
+      .contact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.75rem; }
+    }
+
+    .contact-row {
+      padding-block: 1.15rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .contact-label {
+      font-family: var(--font-heading);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--color-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-value { font-size: 0.9rem; color: var(--color-muted); line-height: 1.55; }
+
+    .site-footer {
+      background-color: var(--color-dark);
+      color: #CBD5E1;
+      padding-block: clamp(2.75rem, 5vw, 3.75rem) 1.75rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding-bottom: 2.25rem;
+      border-bottom: 1px solid var(--color-dark-line);
+    }
+
+    @media (min-width: 680px) {
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1000px) {
+      .footer-grid { grid-template-columns: 1.45fr 1fr 1fr 1.15fr; }
+    }
+
+    .footer-copy { margin-top: 0.9rem; font-size: 0.9rem; max-width: 32ch; color: #CBD5E1; }
+
+    .footer-heading {
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-links a,
+    .footer-links span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 36px;
+      font-size: 0.88rem;
+      color: #CBD5E1;
+    }
+
+    .footer-links a:hover { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
+    .footer-links .footer-muted { color: #9FB3C8; }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+      padding-top: 1.35rem;
+      font-size: 0.82rem;
+      color: #9FB3C8;
+    }
+
+    @media (max-width: 640px) {
+      .site-footer { padding-bottom: 5rem; }
+    }
+
+    /* =====================================================================
+       FLOATING ASSISTANT WIDGET (Clean, understated chrome)
+       ===================================================================== */
+    .assistant-root {
+      position: fixed;
+      right: max(1rem, env(safe-area-inset-right));
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.65rem;
+      pointer-events: none;
+    }
+
+    .assistant-launcher {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 46px;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: var(--color-dark);
+      color: #FFFFFF;
+      font-family: var(--font-heading);
+      font-size: 0.875rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(16, 42, 67, 0.18);
+      transition: background-color var(--fast) var(--ease);
+    }
+
+    .assistant-launcher:hover { background-color: var(--color-primary); }
+    .assistant-launcher svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+    .assistant-panel {
+      pointer-events: auto;
+      width: min(380px, calc(100vw - 1.5rem));
+      height: min(530px, calc(100dvh - 6rem));
+      background: #FFFFFF;
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 16px 40px rgba(16, 42, 67, 0.18);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(8px);
+      transform-origin: bottom right;
+      transition: opacity var(--base) var(--ease),
+                  transform var(--base) var(--ease);
+    }
+
+    .assistant-panel.is-open { opacity: 1; transform: translateY(0); }
+    .assistant-panel[hidden] { display: none; }
+
+    .assistant-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.8rem 0.95rem;
+      background: var(--color-dark);
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .assistant-title { font-family: var(--font-heading); font-size: 0.95rem; font-weight: 700; color: #FFFFFF; }
+    .assistant-sub { font-size: 0.75rem; color: #CBD5E1; margin-top: 1px; }
+
+    .assistant-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: transparent;
+      color: #FFFFFF;
+    }
+    .assistant-close:hover { background: rgba(255, 255, 255, 0.12); }
+
+    .assistant-messages {
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 0.95rem;
+      background: var(--color-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .chat-msg {
+      max-width: 88%;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-md);
+      font-size: 0.87rem;
+      line-height: 1.48;
+      word-wrap: break-word;
+    }
+
+    .chat-msg--bot {
+      align-self: flex-start;
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      color: var(--color-ink);
+    }
+
+    .chat-msg--user {
+      align-self: flex-end;
+      background: var(--color-primary);
+      color: #FFFFFF;
+    }
+
+    .chat-msg-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.55rem;
+      padding: 0.38rem 0.72rem;
+      min-height: 34px;
+      border-radius: var(--radius-sm);
+      background: var(--color-wa-fill);
+      color: #FFFFFF;
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .chat-msg-cta:hover { background: var(--color-wa-hover); }
+
+    .assistant-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      padding: 0.6rem 0.85rem;
+      background: #FFFFFF;
+      border-top: 1px solid var(--color-border);
+      flex-shrink: 0;
+    }
+
+    .chip-btn {
+      min-height: 32px;
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-dark);
+      font-size: 0.78rem;
+      font-weight: 500;
+      transition: border-color var(--fast) var(--ease),
+                  color var(--fast) var(--ease);
+    }
+    .chip-btn:hover { border-color: var(--color-primary); color: var(--color-primary); }
+
+    .assistant-composer {
+      display: flex;
+      gap: 0.45rem;
+      padding: 0.65rem 0.85rem;
+      background: #FFFFFF;
+      border-top: 1px solid var(--color-border);
+      flex-shrink: 0;
+    }
+
+    .assistant-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 42px;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border-strong);
+      font-size: 0.87rem;
+      background: #FFFFFF;
+    }
+    .assistant-input:focus-visible {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px var(--color-primary-ring);
+    }
+
+    .assistant-send {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--color-primary);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .assistant-send:hover { background: var(--color-primary-hover); }
+
+    .assistant-handoff {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.85rem;
+      background: var(--color-wa-soft);
+      border-top: 1px solid rgba(22, 163, 74, 0.25);
+      color: #166534;
+      font-size: 0.79rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Reusable SVG icon & logo definitions -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden;">
+    <defs>
+      <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.41.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48Z"/>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.2 4.2L19 7"/>
+      </symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3 5 6v5.5c0 4.6 3 8.3 7 9.5 4-1.2 7-4.9 7-9.5V6l-7-3Z"/>
+      </symbol>
+      <symbol id="icon-boxes" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3 3.5 7.5 12 12l8.5-4.5L12 3Zm-8.5 9L12 16.5l8.5-4.5M3.5 16.5 12 21l8.5-4.5"/>
+      </symbol>
+      <symbol id="icon-clinic" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 20h16M6 20V5.5A1.5 1.5 0 0 1 7.5 4h9A1.5 1.5 0 0 1 18 5.5V20M10 20v-4h4v4M12 8v4m-2-2h4"/>
+      </symbol>
+      <symbol id="icon-workshop" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a4.5 4.5 0 0 0-5.8 5.8L4 17l3 3 4.9-4.9a4.5 4.5 0 0 0 5.8-5.8l-2.6 2.6-2.4-2.4 2-3.2Z"/>
+      </symbol>
+      <symbol id="icon-chat" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M5 18.5 3.5 21V6.5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7.5L5 18.5Z"/>
+      </symbol>
+      <symbol id="logo-mark-color" viewBox="0 0 48 48">
+        <path fill="#0D5C63" d="M21.4 3.4a5.2 5.2 0 0 1 5.2 0l14.6 8.4a5.2 5.2 0 0 1 2.6 4.5v16.8a5.2 5.2 0 0 1-2.6 4.5l-14.6 8.4a5.2 5.2 0 0 1-5.2 0L6.8 37.6a5.2 5.2 0 0 1-2.6-4.5V16.3a5.2 5.2 0 0 1 2.6-4.5Z"/>
+        <path fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M15.4 33.5 24 13.8l8.6 19.7"/>
+        <rect x="18.2" y="25.2" width="11.6" height="3.2" rx="1.6" fill="#FFFFFF"/>
+        <circle cx="24" cy="13.2" r="2.2" fill="#F59E0B"/>
+      </symbol>
+      <symbol id="logo-mark-light" viewBox="0 0 48 48">
+        <path fill="#FFFFFF" d="M21.4 3.4a5.2 5.2 0 0 1 5.2 0l14.6 8.4a5.2 5.2 0 0 1 2.6 4.5v16.8a5.2 5.2 0 0 1-2.6 4.5l-14.6 8.4a5.2 5.2 0 0 1-5.2 0L6.8 37.6a5.2 5.2 0 0 1-2.6-4.5V16.3a5.2 5.2 0 0 1 2.6-4.5Z"/>
+        <path fill="none" stroke="#102A43" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" d="M15.4 33.5 24 13.8l8.6 19.7"/>
+        <rect x="18.2" y="25.2" width="11.6" height="3.2" rx="1.6" fill="#102A43"/>
+        <circle cx="24" cy="13.2" r="2.2" fill="#D97706"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- 1. STICKY NAVIGATION -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-logo" aria-label="Atee’s Enterprise home" translate="no">
+        <svg width="36" height="36" aria-hidden="true"><use href="#logo-mark-color"/></svg>
+        <span class="brand-wordmark">
+          <span class="brand-wordmark-main">ATEE’S</span>
+          <span class="brand-wordmark-sub">ENTERPRISE</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#health-equipment">Health Equipment</a>
+        <a href="#contact-adhesives">Contact Adhesives</a>
+        <a href="#bulk-supply">Bulk Supply</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div>
+        <a
+          class="btn btn-whatsapp btn-sm nav-wa-desktop js-wa-link"
+          href="https://wa.me/233245219231"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-wa-message="Hello Atee's Enterprise, I would like to inquire about your products and pricing."
+        >
+          <svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+          <span>Chat on WhatsApp</span>
+        </a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Open navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-panel" role="dialog" aria-modal="false" aria-label="Mobile navigation">
+      <nav aria-label="Mobile links">
+        <ul class="mobile-nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#health-equipment">Health Equipment</a></li>
+          <li><a href="#contact-adhesives">Contact Adhesives</a></li>
+          <li><a href="#bulk-supply">Bulk Supply</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a
+        class="btn btn-whatsapp btn-block js-wa-link"
+        href="https://wa.me/233245219231"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-wa-message="Hello Atee's Enterprise, I would like to inquire about your products and pricing."
+      >
+        <svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+        <span>Chat on WhatsApp</span>
+      </a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- 2. HERO SECTION -->
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title" id="hero-heading">
+            Health equipment and heavy-duty contact adhesives.
+          </h1>
+          <p class="hero-subtitle">
+            <span translate="no">Atee’s Enterprise</span> supplies clinics, pharmacies, homes, workshops, and bulk buyers across Ghana with reliable diagnostic tools and high-strength bonding glue.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalog" class="btn btn-primary">Explore Products</a>
+            <a
+              class="btn btn-whatsapp js-wa-link"
+              href="https://wa.me/233245219231"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-wa-message="Hello Atee's Enterprise, I would like to place an order or request current prices."
+            >
+              <svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+              <span>Order on WhatsApp</span>
+            </a>
+          </div>
+          <p class="hero-direct">
+            Direct order desk: <strong class="tabular">+233 24 521 9231</strong> for stock checks and wholesale quotes.
+          </p>
+        </div>
+
+        <div class="hero-media">
+          <figure class="hero-photo">
+            <img src="images/division-health.jpg" alt="Blood pressure monitor, stethoscope, thermometer, and pulse oximeter arranged on a light studio table" width="1280" height="720">
+          </figure>
+          <figure class="hero-photo">
+            <img src="images/division-adhesives.jpg" alt="Industrial 4L and 1L metal contact adhesive tins with spreader, leather, wood laminate, and foam on a workbench" width="1280" height="720">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <section class="trust-strip" aria-label="Service assurances">
+      <div class="container">
+        <ul class="trust-list">
+          <li class="trust-item">
+            <p class="trust-title">Reliable supply</p>
+            <p class="trust-desc">Consistent stock across both divisions</p>
+          </li>
+          <li class="trust-item">
+            <p class="trust-title">Retail &amp; wholesale</p>
+            <p class="trust-desc">Single units, cartons, and drums</p>
+          </li>
+          <li class="trust-item">
+            <p class="trust-title">Nationwide delivery</p>
+            <p class="trust-desc">Pickup or dispatch across Ghana</p>
+          </li>
+          <li class="trust-item">
+            <p class="trust-title">Direct WhatsApp desk</p>
+            <p class="trust-desc">Confirm stock and prices directly</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. TWO CORE DIVISIONS -->
+    <section class="section" aria-labelledby="divisions-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="divisions-heading">Two core divisions</h2>
+          <p class="section-lead">Focused inventory in the medical devices and workshop adhesives our customers reorder regularly.</p>
+        </div>
+
+        <div class="divisions-grid">
+          <article class="division-card division-card--health" id="health-equipment">
+            <div class="division-photo">
+              <img src="images/division-health.jpg" alt="Clinical diagnostic tools including blood pressure monitor, stethoscope, thermometer, and pulse oximeter" width="1280" height="720" loading="lazy">
+            </div>
+            <div class="division-body">
+              <h3 class="division-title">Health &amp; Medical Equipment</h3>
+              <p class="division-desc">Diagnostic tools and patient-care essentials selected for clear readings and everyday clinical or home use.</p>
+              <ul class="division-list">
+                <li><svg aria-hidden="true"><use href="#icon-check"/></svg><span>Diagnostic tools</span></li>
+                <li><svg aria-hidden="true"><use href="#icon-check"/></svg><span>Monitoring devices</span></li>
+                <li><svg aria-hidden="true"><use href="#icon-check"/></svg><span>Clinic essentials</span></li>
+                <li><svg aria-hidden="true"><use href="#icon-check"/></svg><span>Home-care equipment</span></li>
+              </ul>
+              <div class="division-actions">
+                <a href="#catalog" class="btn btn-primary btn-sm" data-filter-jump="health">Browse Health Items</a>
+                <a
+                  class="btn btn-outline btn-sm js-wa-link"
+                  href="https://wa.me/233245219231"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-wa-message="Hello Atee's Enterprise, please share current stock and prices for Health & Medical Equipment."
+                >Request Price List</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="division-card division-card--adhesives on-dark" id="contact-adhesives">
+            <div class="division-photo">
+              <img src="images/division-adhesives.jpg" alt="Metal 4L drum and 1L tin of contact adhesive beside leather, wood laminate, and foam samples" width="1280" height="720" loading="lazy">
+            </div>
+            <div class="division-body">
+              <h3 class="division-title">Contact Adhesive Glue</h3>
+              <p class="division-desc">Fast-tack, heavy-duty bonding adhesives built for shoemaking, furniture upholstery, leathercraft, and lamination.</p>
+              <ul class="division-list">
+                <li><svg aria-hidden="true"><use href="#icon-check"/></svg><span>Footwear &amp; leather</span></li>
+                <li><svg aria-hidden="true"><use href="#icon-check"/></svg><span>Upholstery &amp; foam</span></li>
+                <li><svg aria-hidden="true"><use href="#icon-check"/></svg><span>Wood &amp; laminates</span></li>
+                <li><svg aria-hidden="true"><use href="#icon-check"/></svg><span>Industrial workshops</span></li>
+              </ul>
+              <div class="division-actions">
+                <a href="#catalog" class="btn btn-outline-light btn-sm" data-filter-jump="adhesives">Browse Adhesives</a>
+                <a
+                  class="btn btn-whatsapp btn-sm js-wa-link"
+                  href="https://wa.me/233245219231"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-wa-message="Hello Atee's Enterprise, please share sizes and wholesale prices for Contact Adhesive Glue."
+                >
+                  <svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+                  <span>Ask About Adhesives</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE PRODUCT CATALOG -->
+    <section class="section section--mist" id="catalog" aria-labelledby="catalog-heading">
+      <div class="container">
+        <div class="catalog-header">
+          <div class="section-head">
+            <h2 class="section-title" id="catalog-heading">Product catalog</h2>
+            <p class="section-lead">Sample listing. Tap any item to open WhatsApp with your inquiry pre-filled.</p>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filter products by category">
+            <button type="button" role="tab" id="tab-all" class="filter-tab" aria-selected="true" aria-controls="catalog-panel" data-category="all">
+              <span>All</span><span class="tab-count" id="count-all">8</span>
+            </button>
+            <button type="button" role="tab" id="tab-health" class="filter-tab" aria-selected="false" aria-controls="catalog-panel" tabindex="-1" data-category="health">
+              <span>Health Equipment</span><span class="tab-count" id="count-health">4</span>
+            </button>
+            <button type="button" role="tab" id="tab-adhesives" class="filter-tab" aria-selected="false" aria-controls="catalog-panel" tabindex="-1" data-category="adhesives">
+              <span>Contact Adhesives</span><span class="tab-count" id="count-adhesives">4</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="catalog-bar">
+          <p id="catalog-status" role="status" aria-live="polite" aria-atomic="true">Showing 8 sample products</p>
+          <p>Sample prices shown as Request Quote. Confirm live stock on WhatsApp.</p>
+        </div>
+
+        <div id="catalog-panel" role="tabpanel" aria-labelledby="tab-all">
+          <div class="products-grid" id="products-grid"></div>
+        </div>
+
+        <div class="catalog-note">
+          <p><strong>Looking for another model or container size?</strong> Ask our sales desk for custom clinic or workshop orders.</p>
+          <a
+            class="btn btn-outline btn-sm js-wa-link"
+            href="https://wa.me/233245219231"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-wa-message="Hello Atee's Enterprise, I am looking for a specific item not listed in the sample catalog."
+          >Request Another Item</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. WHY CHOOSE ATEE'S & BULK QUOTE FORM -->
+    <section class="section" id="bulk-supply" aria-labelledby="bulk-heading">
+      <div class="container bulk-grid">
+        <div>
+          <div class="section-head section-head--flush">
+            <h2 class="section-title" id="bulk-heading">Built for steady reorders and bulk buyers</h2>
+            <p class="section-lead">Single home-care purchases or recurring carton restocks, handled directly with zero account signup.</p>
+          </div>
+
+          <ul class="reasons-list">
+            <li class="reason-item">
+              <svg class="reason-icon" aria-hidden="true"><use href="#icon-shield"/></svg>
+              <div>
+                <h3 class="reason-title">Quality assurance</h3>
+                <p class="reason-text">Checked medical instruments and consistent, high-tack contact adhesives ready for daily professional work.</p>
+              </div>
+            </li>
+            <li class="reason-item">
+              <svg class="reason-icon" aria-hidden="true"><use href="#icon-boxes"/></svg>
+              <div>
+                <h3 class="reason-title">Retail and wholesale pricing</h3>
+                <p class="reason-text">Fair single-unit pricing alongside discounted rates on cartons, drums, and recurring monthly orders.</p>
+              </div>
+            </li>
+            <li class="reason-item">
+              <svg class="reason-icon" aria-hidden="true"><use href="#icon-clinic"/></svg>
+              <div>
+                <h3 class="reason-title">Support for clinics and pharmacies</h3>
+                <p class="reason-text">Direct help confirming device models, quantities, and restock timing for healthcare buyers.</p>
+              </div>
+            </li>
+            <li class="reason-item">
+              <svg class="reason-icon" aria-hidden="true"><use href="#icon-workshop"/></svg>
+              <div>
+                <h3 class="reason-title">Trusted by workshops and artisans</h3>
+                <p class="reason-text">Practical advice choosing between 500ml tins, 1L tins, 4L drums, and precision shoe adhesive.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="quote-card">
+          <h3 class="quote-title">Request a Bulk / Wholesale Quote</h3>
+          <p class="quote-sub">Complete the fields below to prepare a WhatsApp quote request.</p>
+
+          <div class="error-summary" id="quote-error-summary" role="alert" tabindex="-1" hidden>
+            <p class="error-summary-title">Please fix these fields:</p>
+            <ul id="quote-error-list"></ul>
+          </div>
+
+          <form id="bulk-quote-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="quote-name">Full name or contact person</label>
+                <input type="text" id="quote-name" name="name" autocomplete="name" placeholder="e.g. Kwame Mensah…" aria-describedby="quote-name-err" required>
+                <span class="field-error" id="quote-name-err" aria-live="polite"></span>
+              </div>
+
+              <div class="form-grid form-row-2">
+                <div class="field">
+                  <label for="quote-business">Business type</label>
+                  <select id="quote-business" name="businessType" aria-describedby="quote-business-err" required>
+                    <option value="">Select type…</option>
+                    <option value="Clinic / Hospital">Clinic / Hospital</option>
+                    <option value="Pharmacy / Chemical Shop">Pharmacy / Chemical Shop</option>
+                    <option value="Shoe / Leather Workshop">Shoe / Leather Workshop</option>
+                    <option value="Upholstery / Carpentry Shop">Upholstery / Carpentry Shop</option>
+                    <option value="Hardware / Retail Store">Hardware / Retail Store</option>
+                    <option value="Contractor / Bulk Buyer">Contractor / Bulk Buyer</option>
+                    <option value="Individual / Home Buyer">Individual / Home Buyer</option>
+                  </select>
+                  <span class="field-error" id="quote-business-err" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                  <label for="quote-category">Product category</label>
+                  <select id="quote-category" name="category" aria-describedby="quote-category-err" required>
+                    <option value="">Select category…</option>
+                    <option value="Health & Medical Equipment">Health &amp; Medical Equipment</option>
+                    <option value="Contact Adhesive Glue">Contact Adhesive Glue</option>
+                    <option value="Both Product Lines">Both Product Lines</option>
+                  </select>
+                  <span class="field-error" id="quote-category-err" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-grid form-row-2">
+                <div class="field">
+                  <label for="quote-qty">Estimated quantity</label>
+                  <input type="text" id="quote-qty" name="quantity" autocomplete="off" placeholder="e.g. 20 tins, 5 cartons…" aria-describedby="quote-qty-err" required>
+                  <span class="field-error" id="quote-qty-err" aria-live="polite"></span>
+                </div>
+
+                <div class="field">
+                  <label for="quote-location">City / Region <span class="field-opt">(optional)</span></label>
+                  <input type="text" id="quote-location" name="location" autocomplete="address-level2" placeholder="e.g. Accra, Kumasi…">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="quote-notes">Items or sizes <span class="field-opt">(optional)</span></label>
+                <textarea id="quote-notes" name="notes" autocomplete="off" placeholder="e.g. Digital BP monitors, 4L contact glue drums…"></textarea>
+              </div>
+            </div>
+
+            <div class="form-submit">
+              <button type="submit" class="btn btn-whatsapp btn-block">
+                <svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+                <span>Send Quote Request on WhatsApp</span>
+              </button>
+              <p class="form-note">Opens WhatsApp (+233 24 521 9231) with your details pre-filled.</p>
+            </div>
+          </form>
+
+          <div class="quote-confirm" id="quote-confirmation" role="status" aria-live="polite" hidden>
+            <strong>Quote message ready</strong>
+            <p>Use the button below if WhatsApp did not open automatically, or copy the text.</p>
+            <div class="quote-preview" id="quote-preview-text"></div>
+            <div class="quote-confirm-actions">
+              <a id="quote-wa-retry" class="btn btn-whatsapp btn-sm" href="https://wa.me/233245219231" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+              <button type="button" class="btn btn-outline btn-sm" id="quote-copy-btn">Copy Message</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. HOW ORDERING WORKS -->
+    <section class="section section--mist" aria-labelledby="steps-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="steps-heading">How ordering works</h2>
+          <p class="section-lead">Three steps from picking your items to delivery anywhere in Ghana.</p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-item">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3 class="step-title">Browse and pick your items</h3>
+            <p class="step-desc">Select health equipment or contact adhesives above, or list your bulk quantities.</p>
+          </li>
+          <li class="step-item step-item--primary">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3 class="step-title">Confirm stock and price on WhatsApp</h3>
+            <p class="step-desc">Message +233 24 521 9231 for live availability, retail or wholesale pricing, and dispatch timing.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3 class="step-title">Pickup or delivery across Ghana</h3>
+            <p class="step-desc">Collect directly once confirmed, or arrange courier and regional dispatch to your clinic, shop, or home.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT -->
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="contact-heading">Contact our sales desk</h2>
+          <p class="section-lead">Message or call directly for stock checks, pricing, and delivery arrangements.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-box">
+            <h3>Order &amp; inquiry line</h3>
+            <p>WhatsApp is the fastest way to confirm availability and unit or bulk pricing.</p>
+            <a class="contact-phone" href="tel:+233245219231">+233 24 521 9231</a>
+            <div class="contact-actions">
+              <a
+                class="btn btn-whatsapp js-wa-link"
+                href="https://wa.me/233245219231"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-wa-message="Hello Atee's Enterprise, I have an inquiry about your products."
+              >
+                <svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+                <span>Message on WhatsApp</span>
+              </a>
+              <a class="btn btn-outline" href="tel:+233245219231">Call Now</a>
+            </div>
+          </div>
+
+          <div class="contact-list">
+            <div class="contact-row">
+              <p class="contact-label">Business hours</p>
+              <!-- CUSTOMIZE: Update exact opening hours -->
+              <p class="contact-value tabular">
+                Mon to Fri: 8:00 AM to 6:00 PM<br>
+                Saturday: 9:00 AM to 4:00 PM<br>
+                Sunday: Closed
+              </p>
+            </div>
+            <div class="contact-row">
+              <p class="contact-label">Delivery coverage</p>
+              <p class="contact-value">Pickup and dispatch across Ghana, including Accra, Kumasi, Takoradi, Tamale, Cape Coast, and Ho.</p>
+            </div>
+            <div class="contact-row">
+              <p class="contact-label">Shop / warehouse location</p>
+              <!-- CUSTOMIZE: Replace with your street address, town & GhanaPost GPS code -->
+              <p class="contact-value" id="contact-address">Ghana (exact pickup landmark shared on WhatsApp)</p>
+            </div>
+            <div class="contact-row">
+              <p class="contact-label">Email</p>
+              <!-- CUSTOMIZE: Replace with your business email address -->
+              <p class="contact-value" id="contact-email">Available on request via WhatsApp</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer on-dark">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="brand-logo brand-logo--light" aria-label="Atee’s Enterprise home" translate="no">
+            <svg width="36" height="36" aria-hidden="true"><use href="#logo-mark-light"/></svg>
+            <span class="brand-wordmark">
+              <span class="brand-wordmark-main">ATEE’S</span>
+              <span class="brand-wordmark-sub">ENTERPRISE</span>
+            </span>
+          </a>
+          <p class="footer-copy">Reliable health and medical equipment and heavy-duty contact adhesives supplied across Ghana.</p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Navigation</h2>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#catalog">Product Catalog</a></li>
+            <li><a href="#bulk-supply">Bulk Supply</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Divisions</h2>
+          <ul class="footer-links">
+            <li><a href="#health-equipment">Health &amp; Medical Equipment</a></li>
+            <li><a href="#contact-adhesives">Contact Adhesive Glue</a></li>
+            <li><a href="#catalog" data-filter-jump="health">Diagnostic Tools</a></li>
+            <li><a href="#catalog" data-filter-jump="adhesives">Adhesive Tins &amp; Drums</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Contact</h2>
+          <ul class="footer-links">
+            <li>
+              <a
+                class="js-wa-link"
+                href="https://wa.me/233245219231"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-wa-message="Hello Atee's Enterprise, I visited your website and would like to inquire."
+              >
+                <svg width="15" height="15" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+                <span class="tabular">+233 24 521 9231</span>
+              </a>
+            </li>
+            <li><a href="tel:+233245219231" class="tabular">Call sales desk</a></li>
+            <!-- CUSTOMIZE: Add address and email here when ready -->
+            <li><span class="footer-muted">Ghana (nationwide delivery)</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> <span translate="no">Atee’s Enterprise</span>. All rights reserved.</p>
+        <p>Live stock and pricing confirmed directly via WhatsApp.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 8. FLOATING ASSISTANT WIDGET -->
+  <div class="assistant-root" id="assistant-root">
+    <section
+      class="assistant-panel"
+      id="assistant-panel"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="assistant-dialog-title"
+      hidden
+    >
+      <div class="assistant-header on-dark">
+        <div>
+          <h2 class="assistant-title" id="assistant-dialog-title">Atee’s Assistant</h2>
+          <p class="assistant-sub">Product and ordering questions</p>
+        </div>
+        <button type="button" class="assistant-close" id="assistant-close" aria-label="Close assistant chat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="assistant-messages" id="assistant-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+
+      <div class="assistant-chips" role="group" aria-label="Quick questions">
+        <button type="button" class="chip-btn" data-chip="Tell me about health equipment">Health equipment</button>
+        <button type="button" class="chip-btn" data-chip="Tell me about contact adhesive glue">Contact adhesive glue</button>
+        <button type="button" class="chip-btn" data-chip="How does bulk and wholesale pricing work?">Bulk / wholesale pricing</button>
+        <button type="button" class="chip-btn" data-chip="How do delivery and ordering work?">Delivery &amp; ordering</button>
+      </div>
+
+      <form class="assistant-composer" id="assistant-form" autocomplete="off">
+        <label for="assistant-input" class="sr-only">Type your question</label>
+        <input type="text" id="assistant-input" class="assistant-input" name="message" placeholder="Ask about equipment, glue, prices…" maxlength="300">
+        <button type="submit" class="assistant-send" aria-label="Send message">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/>
+          </svg>
+        </button>
+      </form>
+
+      <a class="assistant-handoff" id="assistant-handoff-link" href="https://wa.me/233245219231" target="_blank" rel="noopener noreferrer">
+        <svg width="14" height="14" aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+        <span>Continue on WhatsApp (+233 24 521 9231)</span>
+      </a>
+    </section>
+
+    <button type="button" class="assistant-launcher" id="assistant-launcher" aria-expanded="false" aria-controls="assistant-panel">
+      <svg aria-hidden="true"><use href="#icon-chat"/></svg>
+      <span>Ask Atee’s Assistant</span>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------------------
+         CUSTOMIZE HERE — Store Contact Details
+         --------------------------------------------------------------------- */
+      const SITE_CONFIG = {
+        whatsappNumber: '233245219231',
+        phoneDisplay: '+233 24 521 9231',
+        hoursSummary: 'Mon to Fri 8:00 AM to 6:00 PM, Sat 9:00 AM to 4:00 PM'
+      };
+
+      /* ---------------------------------------------------------------------
+         CUSTOMIZE HERE — Sample Product Inventory (swap titles, prices, images)
+         --------------------------------------------------------------------- */
+      const PRODUCTS = [
+        {
+          sku: 'HL-01',
+          category: 'health',
+          categoryLabel: 'Health Equipment',
+          title: 'Digital Blood Pressure Monitor',
+          description: 'Automatic upper-arm cuff with clear digital readout for clinics, pharmacies, and home checks.',
+          priceText: 'Request Quote',
+          priceNote: 'Sample price',
+          imageUrl: 'images/prod-bp-monitor.jpg',
+          imageAlt: 'White automatic upper-arm digital blood pressure monitor with coiled dark grey cuff'
+        },
+        {
+          sku: 'HL-02',
+          category: 'health',
+          categoryLabel: 'Health Equipment',
+          title: 'Infrared Thermometer',
+          description: 'Non-contact forehead thermometer with fast reading response for triage desks and home care.',
+          priceText: 'Request Quote',
+          priceNote: 'Sample price',
+          imageUrl: 'images/prod-thermometer.jpg',
+          imageAlt: 'Matte white and dark teal handheld non-contact infrared thermometer'
+        },
+        {
+          sku: 'HL-03',
+          category: 'health',
+          categoryLabel: 'Health Equipment',
+          title: 'Pulse Oximeter',
+          description: 'Compact fingertip SpO₂ and pulse rate reader suited for outpatient clinics and home monitoring.',
+          priceText: 'Request Quote',
+          priceNote: 'Sample price',
+          imageUrl: 'images/prod-oximeter.jpg',
+          imageAlt: 'Dark navy and white fingertip pulse oximeter clip'
+        },
+        {
+          sku: 'HL-04',
+          category: 'health',
+          categoryLabel: 'Health Equipment',
+          title: 'Clinical Stethoscope',
+          description: 'Dual-head stainless-steel chestpiece with flexible tubing for doctors, nurses, and students.',
+          priceText: 'Request Quote',
+          priceNote: 'Sample price',
+          imageUrl: 'images/prod-stethoscope.jpg',
+          imageAlt: 'Brushed stainless-steel dual-head stethoscope with dark teal tubing'
+        },
+        {
+          sku: 'AD-01',
+          category: 'adhesives',
+          categoryLabel: 'Contact Adhesives',
+          title: 'Heavy-Duty Contact Adhesive (1L Tin)',
+          description: 'Brushable contact glue for leather, wood laminates, rubber sheets, foam, and furniture work.',
+          priceText: 'Request Quote',
+          priceNote: 'Sample price',
+          imageUrl: 'images/prod-glue-1l.jpg',
+          imageAlt: '1-liter brushed metal cylindrical contact adhesive tin'
+        },
+        {
+          sku: 'AD-02',
+          category: 'adhesives',
+          categoryLabel: 'Contact Adhesives',
+          title: 'Industrial Contact Glue (4L Drum)',
+          description: 'Workshop drum built for upholstery shops, cobblers, cabinet makers, and flooring crews.',
+          priceText: 'Request Quote',
+          priceNote: 'Sample price',
+          imageUrl: 'images/prod-glue-4l.jpg',
+          imageAlt: '4-liter brushed steel industrial contact glue drum with bail handle'
+        },
+        {
+          sku: 'AD-03',
+          category: 'adhesives',
+          categoryLabel: 'Contact Adhesives',
+          title: 'Precision Leather & Shoe Adhesive',
+          description: 'Flexible, fast-setting bond for shoe soles, leather straps, bags, and fine repair seams.',
+          priceText: 'Request Quote',
+          priceNote: 'Sample price',
+          imageUrl: 'images/prod-shoe-glue.jpg',
+          imageAlt: 'Aluminum squeeze tube of leather and shoe contact adhesive beside a brown leather swatch'
+        },
+        {
+          sku: 'AD-04',
+          category: 'adhesives',
+          categoryLabel: 'Contact Adhesives',
+          title: 'Multi-Surface Workshop Adhesive (500ml)',
+          description: 'Bench-size tin ideal for small upholstery repairs, edge banding, crafts, and counter retail.',
+          priceText: 'Request Quote',
+          priceNote: 'Sample price',
+          imageUrl: 'images/prod-glue-500ml.jpg',
+          imageAlt: '500ml brushed metal workshop adhesive tin'
+        }
+      ];
+
+      function buildWhatsAppUrl(message) {
+        return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      document.querySelectorAll('.js-wa-link').forEach((link) => {
+        const msg = link.getAttribute('data-wa-message') || "Hello Atee's Enterprise, I would like to inquire about your products.";
+        link.href = buildWhatsAppUrl(msg);
+      });
+
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = new Intl.DateTimeFormat('en-GH', { year: 'numeric' }).format(new Date());
+      }
+
+      const siteHeader = document.getElementById('site-header');
+      window.addEventListener('scroll', () => {
+        siteHeader.classList.toggle('is-scrolled', window.scrollY > 8);
+      }, { passive: true });
+
+      /* Mobile Navigation */
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+
+      function setMenuOpen(open) {
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+        mobileDrawer.classList.toggle('is-open', open);
+        mobileDrawer.setAttribute('aria-hidden', String(!open));
+        document.body.style.overflow = open ? 'hidden' : '';
+        menuToggle.innerHTML = open
+          ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+          : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+      }
+
+      menuToggle.addEventListener('click', () => {
+        setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+      });
+
+      mobileDrawer.addEventListener('click', (e) => {
+        if (e.target === mobileDrawer || e.target.closest('a')) setMenuOpen(false);
+      });
+
+      /* Product Catalog */
+      const productsGrid = document.getElementById('products-grid');
+      const catalogPanel = document.getElementById('catalog-panel');
+      const catalogStatus = document.getElementById('catalog-status');
+      const filterTabs = Array.from(document.querySelectorAll('.filter-tab'));
+
+      document.getElementById('count-all').textContent = String(PRODUCTS.length);
+      document.getElementById('count-health').textContent = String(PRODUCTS.filter((p) => p.category === 'health').length);
+      document.getElementById('count-adhesives').textContent = String(PRODUCTS.filter((p) => p.category === 'adhesives').length);
+
+      productsGrid.innerHTML = PRODUCTS.map((p) => {
+        const isAdhesive = p.category === 'adhesives';
+        const waUrl = buildWhatsAppUrl(`Hello Atee's Enterprise, I would like to inquire about "${p.title}" (Ref: ${p.sku}). Please share current availability and price.`);
+        return `
+          <article class="product-card" data-category="${escapeHtml(p.category)}">
+            <div class="product-photo${isAdhesive ? ' product-photo--warm' : ''}">
+              <img src="${escapeHtml(p.imageUrl)}" alt="${escapeHtml(p.imageAlt)}" width="800" height="600" loading="lazy">
+            </div>
+            <div class="product-body">
+              <div class="product-meta">
+                <span class="product-cat${isAdhesive ? ' product-cat--adhesives' : ''}">${escapeHtml(p.categoryLabel)}</span>
+                <span class="product-sku">${escapeHtml(p.sku)}</span>
+              </div>
+              <h3 class="product-title">${escapeHtml(p.title)}</h3>
+              <p class="product-desc">${escapeHtml(p.description)}</p>
+              <div class="product-foot">
+                <div class="product-price">
+                  <strong>${escapeHtml(p.priceText)}</strong>
+                  <span>${escapeHtml(p.priceNote)}</span>
+                </div>
+                <a class="btn btn-whatsapp btn-sm btn-block" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer">
+                  <svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+                  <span>Inquire on WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      function applyFilter(category, updateUrl = true) {
+        const active = ['all', 'health', 'adhesives'].includes(category) ? category : 'all';
+        filterTabs.forEach((tab) => {
+          const selected = tab.dataset.category === active;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          if (selected) catalogPanel.setAttribute('aria-labelledby', tab.id);
+        });
+
+        let count = 0;
+        productsGrid.querySelectorAll('.product-card').forEach((card) => {
+          const show = active === 'all' || card.dataset.category === active;
+          card.hidden = !show;
+          if (show) count += 1;
+        });
+
+        const suffix = active === 'all' ? '' : active === 'health' ? ' in Health Equipment' : ' in Contact Adhesives';
+        catalogStatus.textContent = `Showing ${count} sample ${count === 1 ? 'product' : 'products'}${suffix}`;
+
+        if (updateUrl && window.history && window.history.replaceState) {
+          try {
+            const url = new URL(window.location.href);
+            if (active === 'all') url.searchParams.delete('category');
+            else url.searchParams.set('category', active);
+            window.history.replaceState({}, '', url.toString());
+          } catch (_) {}
+        }
+      }
+
+      try {
+        applyFilter(new URLSearchParams(window.location.search).get('category') || 'all', false);
+      } catch (_) {
+        applyFilter('all', false);
+      }
+
+      filterTabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => applyFilter(tab.dataset.category));
+        tab.addEventListener('keydown', (e) => {
+          let next = null;
+          if (e.key === 'ArrowRight') next = (index + 1) % filterTabs.length;
+          if (e.key === 'ArrowLeft') next = (index - 1 + filterTabs.length) % filterTabs.length;
+          if (e.key === 'Home') next = 0;
+          if (e.key === 'End') next = filterTabs.length - 1;
+          if (next !== null) {
+            e.preventDefault();
+            filterTabs[next].focus();
+            applyFilter(filterTabs[next].dataset.category);
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-filter-jump]').forEach((el) => {
+        el.addEventListener('click', () => applyFilter(el.getAttribute('data-filter-jump')));
+      });
+
+      /* Bulk / Wholesale Quote Form */
+      const quoteForm = document.getElementById('bulk-quote-form');
+      const errorSummary = document.getElementById('quote-error-summary');
+      const errorList = document.getElementById('quote-error-list');
+      const quoteConfirm = document.getElementById('quote-confirmation');
+      const quotePreview = document.getElementById('quote-preview-text');
+      const quoteRetry = document.getElementById('quote-wa-retry');
+      const quoteCopy = document.getElementById('quote-copy-btn');
+
+      const requiredFields = [
+        { id: 'quote-name', errId: 'quote-name-err', msg: 'Enter your name or contact person.' },
+        { id: 'quote-business', errId: 'quote-business-err', msg: 'Select your business type.' },
+        { id: 'quote-category', errId: 'quote-category-err', msg: 'Select a product category.' },
+        { id: 'quote-qty', errId: 'quote-qty-err', msg: 'Enter an estimated quantity.' }
+      ];
+
+      function validateField(cfg) {
+        const input = document.getElementById(cfg.id);
+        const err = document.getElementById(cfg.errId);
+        const valid = input.value.trim().length > 0;
+        input.setAttribute('aria-invalid', String(!valid));
+        err.textContent = valid ? '' : cfg.msg;
+        return valid;
+      }
+
+      requiredFields.forEach((cfg) => {
+        const input = document.getElementById(cfg.id);
+        input.addEventListener('blur', () => {
+          if (input.dataset.touched === 'true' || input.value.trim()) validateField(cfg);
+        });
+        input.addEventListener('input', () => {
+          input.dataset.touched = 'true';
+          if (input.getAttribute('aria-invalid') === 'true') validateField(cfg);
+        });
+        input.addEventListener('change', () => {
+          input.dataset.touched = 'true';
+          validateField(cfg);
+        });
+      });
+
+      let latestQuoteMsg = '';
+
+      quoteForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const invalid = requiredFields.filter((cfg) => {
+          document.getElementById(cfg.id).dataset.touched = 'true';
+          return !validateField(cfg);
+        });
+
+        if (invalid.length) {
+          errorList.innerHTML = invalid.map((item) => `<li><a href="#${item.id}">${escapeHtml(item.msg)}</a></li>`).join('');
+          errorSummary.hidden = false;
+          quoteConfirm.hidden = true;
+          errorSummary.focus();
+          return;
+        }
+
+        errorSummary.hidden = true;
+        const lines = [
+          "Hello Atee's Enterprise, I would like to request a Bulk / Wholesale Quote:",
+          `- Name: ${document.getElementById('quote-name').value.trim()}`,
+          `- Business Type: ${document.getElementById('quote-business').value.trim()}`,
+          `- Product Category: ${document.getElementById('quote-category').value.trim()}`,
+          `- Estimated Quantity: ${document.getElementById('quote-qty').value.trim()}`
+        ];
+        const loc = document.getElementById('quote-location').value.trim();
+        const notes = document.getElementById('quote-notes').value.trim();
+        if (loc) lines.push(`- Delivery Location: ${loc}`);
+        if (notes) lines.push(`- Items / Notes: ${notes}`);
+
+        latestQuoteMsg = lines.join('\n');
+        const url = buildWhatsAppUrl(latestQuoteMsg);
+        quotePreview.textContent = latestQuoteMsg;
+        quoteRetry.href = url;
+        quoteConfirm.hidden = false;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+
+      quoteCopy.addEventListener('click', () => {
+        if (!latestQuoteMsg) return;
+        const reset = () => setTimeout(() => { quoteCopy.textContent = 'Copy Message'; }, 2000);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(latestQuoteMsg).then(() => {
+            quoteCopy.textContent = 'Copied';
+            reset();
+          }).catch(() => {
+            quoteCopy.textContent = 'Select text above';
+            reset();
+          });
+        } else {
+          quoteCopy.textContent = 'Select text above';
+          reset();
+        }
+      });
+
+      /* Floating Assistant Widget */
+      const launcher = document.getElementById('assistant-launcher');
+      const panel = document.getElementById('assistant-panel');
+      const closeBtn = document.getElementById('assistant-close');
+      const messages = document.getElementById('assistant-messages');
+      const form = document.getElementById('assistant-form');
+      const input = document.getElementById('assistant-input');
+      const handoff = document.getElementById('assistant-handoff-link');
+      let booted = false;
+      let lastQ = '';
+
+      function updateHandoff() {
+        const msg = lastQ
+          ? `Hello Atee's Enterprise, I have a question from your website: "${lastQ}"`
+          : "Hello Atee's Enterprise, I would like help from your sales team.";
+        handoff.href = buildWhatsAppUrl(msg);
+      }
+
+      function addMsg(role, text, ctaLabel, ctaMsg) {
+        const bubble = document.createElement('div');
+        bubble.className = `chat-msg ${role === 'user' ? 'chat-msg--user' : 'chat-msg--bot'}`;
+        const p = document.createElement('p');
+        p.textContent = text;
+        bubble.appendChild(p);
+        if (role === 'bot' && ctaLabel) {
+          const a = document.createElement('a');
+          a.className = 'chat-msg-cta';
+          a.href = buildWhatsAppUrl(ctaMsg || "Hello Atee's Enterprise, I would like more information.");
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = ctaLabel;
+          bubble.appendChild(a);
+        }
+        messages.appendChild(bubble);
+        messages.scrollTop = messages.scrollHeight;
+      }
+
+      function replyTo(raw) {
+        const q = raw.toLowerCase();
+        if (/\b(bp|blood pressure|cuff|hypertension)\b/.test(q)) {
+          return { text: 'We list the Digital Blood Pressure Monitor (HL-01) for clinics, pharmacies, and home checks. Confirm live stock and pricing on WhatsApp.', cta: 'Ask on WhatsApp', msg: "Hello Atee's Enterprise, please share stock and price for the Digital Blood Pressure Monitor (HL-01)." };
+        }
+        if (/\b(thermometer|temperature|fever|infrared)\b/.test(q)) {
+          return { text: 'The Infrared Thermometer (HL-02) is designed for non-contact temperature checks at triage desks, pharmacies, and homes.', cta: 'Ask on WhatsApp', msg: "Hello Atee's Enterprise, please share stock and price for the Infrared Thermometer (HL-02)." };
+        }
+        if (/\b(oximeter|spo2|oxygen|pulse rate)\b/.test(q)) {
+          return { text: 'Our sample range includes fingertip Pulse Oximeters (HL-03) for quick SpO₂ and pulse rate checks.', cta: 'Ask on WhatsApp', msg: "Hello Atee's Enterprise, please share stock and price for the Pulse Oximeter (HL-03)." };
+        }
+        if (/\b(stethoscope|chestpiece|nurse|doctor)\b/.test(q)) {
+          return { text: 'We list the Clinical Stethoscope (HL-04) for doctors, nurses, students, and outpatient clinics.', cta: 'Ask on WhatsApp', msg: "Hello Atee's Enterprise, please share stock and price for the Clinical Stethoscope (HL-04)." };
+        }
+        if (/\b(health|medical|clinic|hospital|pharmacy|diagnostic|equipment)\b/.test(q)) {
+          return { text: 'Our Health & Medical Equipment line covers BP monitors, infrared thermometers, pulse oximeters, stethoscopes, and everyday clinic essentials.', cta: 'Request price list', msg: "Hello Atee's Enterprise, please share prices for Health & Medical Equipment." };
+        }
+        if (/\b(4\s?l|drum|industrial)\b/.test(q)) {
+          return { text: 'Industrial Contact Glue (4L Drum, AD-02) is sized for high-volume upholstery shops, cobblers, cabinet makers, and flooring crews.', cta: 'Ask about 4L drums', msg: "Hello Atee's Enterprise, please share price and availability for the 4L Industrial Contact Glue Drum (AD-02)." };
+        }
+        if (/\b(1\s?l|tin|500\s?ml|can)\b/.test(q)) {
+          return { text: 'We offer Heavy-Duty Contact Adhesive in 1L tins (AD-01) and Multi-Surface Workshop Adhesive in 500ml tins (AD-04).', cta: 'Ask about tin prices', msg: "Hello Atee's Enterprise, please share prices for 1L and 500ml Contact Adhesive tins." };
+        }
+        if (/\b(shoe|sole|leather|cobbler|upholstery|foam|wood|laminate|glue|adhesive|contact)\b/.test(q)) {
+          return { text: 'Our Contact Adhesive Glue range covers footwear, leather, upholstery foam, wood laminates, and workshop repairs in 500ml, 1L, 4L, and precision tubes. Apply evenly to both clean, dry surfaces and let tack before pressing.', cta: 'Ask about adhesives', msg: "Hello Atee's Enterprise, I need advice and pricing for Contact Adhesive Glue." };
+        }
+        if (/\b(bulk|wholesale|carton|price|pricing|cost|quote|discount|moq|how much)\b/.test(q)) {
+          return { text: 'Catalog items show Request Quote so you receive live pricing. We handle single retail units as well as discounted cartons and drums for bulk buyers.', cta: 'Request wholesale quote', msg: "Hello Atee's Enterprise, I would like wholesale/bulk pricing for: " };
+        }
+        if (/\b(deliver|delivery|shipping|dispatch|pickup|order|accra|kumasi|takoradi|tamale|ghana|location|address|hours|open)\b/.test(q)) {
+          return { text: `Choose your items, confirm stock and price on WhatsApp (${SITE_CONFIG.phoneDisplay}), then pick up or arrange delivery across Ghana. Hours: ${SITE_CONFIG.hoursSummary}.`, cta: 'Confirm delivery', msg: "Hello Atee's Enterprise, please confirm pickup location and delivery options to my town." };
+        }
+        if (/\b(pay|payment|momo|cash|bank|invoice|phone|call|whatsapp|contact|human|person)\b/.test(q)) {
+          return { text: `Reach our sales desk directly on WhatsApp or phone at ${SITE_CONFIG.phoneDisplay} for payment details, invoicing, and stock checks.`, cta: 'Chat on WhatsApp', msg: "Hello Atee's Enterprise, I would like to speak with your sales desk." };
+        }
+        if (/\b(hi|hello|hey|good morning|good afternoon|good evening|akwaaba)\b/.test(q)) {
+          return { text: 'Hello. Ask about Health & Medical Equipment, Contact Adhesive Glue, bulk pricing, or delivery across Ghana.', cta: 'Open WhatsApp', msg: "Hello Atee's Enterprise, I would like to inquire about your products." };
+        }
+        return { text: 'I can answer questions about our medical equipment, contact adhesives, bulk pricing, and delivery across Ghana. Message our team on WhatsApp for exact quotes.', cta: 'Ask on WhatsApp', msg: `Hello Atee's Enterprise, I have a question: "${raw}"` };
+      }
+
+      function sendUser(raw) {
+        const text = raw.trim();
+        if (!text) return;
+        lastQ = text;
+        updateHandoff();
+        addMsg('user', text);
+        input.value = '';
+        const r = replyTo(text);
+        addMsg('bot', r.text, r.cta, r.msg);
+      }
+
+      function setOpen(open) {
+        launcher.setAttribute('aria-expanded', String(open));
+        if (open) {
+          if (!booted) {
+            addMsg('bot', 'Hello. Ask me about our health equipment, contact adhesives, bulk pricing, or delivery across Ghana.');
+            booted = true;
+          }
+          panel.hidden = false;
+          requestAnimationFrame(() => panel.classList.add('is-open'));
+          if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) input.focus();
+          else closeBtn.focus();
+          updateHandoff();
+        } else {
+          panel.classList.remove('is-open');
+          panel.hidden = true;
+          launcher.focus();
+        }
+      }
+
+      launcher.addEventListener('click', () => setOpen(launcher.getAttribute('aria-expanded') !== 'true'));
+      closeBtn.addEventListener('click', () => setOpen(false));
+      form.addEventListener('submit', (e) => { e.preventDefault(); sendUser(input.value); });
+      document.querySelectorAll('.chip-btn').forEach((chip) => {
+        chip.addEventListener('click', () => sendUser(chip.getAttribute('data-chip') || chip.textContent));
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!panel.hidden) setOpen(false);
+          else if (menuToggle.getAttribute('aria-expanded') === 'true') { setMenuOpen(false); menuToggle.focus(); }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
